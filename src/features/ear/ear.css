@@ -1,0 +1,269 @@
+.ear-page-heading {
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.ear-page-heading h1 {
+  margin-bottom: 5px;
+  font-size: clamp(1.55rem, 2vw, 1.9rem);
+  letter-spacing: -0.035em;
+}
+
+.ear-page-heading p { max-width: 620px; font-size: 0.96rem; }
+.ear-page-heading .eyebrow { margin-bottom: 4px; }
+.ear-heading-meta { display: flex; align-items: center; gap: 20px; }
+.ear-session-count { display: grid; justify-items: end; color: var(--muted); line-height: 1.1; }
+.ear-session-count strong { color: var(--graphite); font-family: 'Geologica Variable', sans-serif; font-size: 1.75rem; }
+.ear-session-count span { font-size: 0.78rem; }
+
+.ear-workbench {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+  background: var(--sheet);
+}
+
+.ear-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(280px, 1fr);
+  align-items: center;
+  gap: 12px 20px;
+  min-height: 58px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.ear-tabs {
+  display: inline-flex;
+  width: max-content;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--sidebar) 9%, transparent);
+}
+
+.ear-tabs button {
+  min-height: 42px;
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 720;
+}
+
+.ear-tabs button[aria-pressed='true'] {
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--sidebar) 18%, transparent);
+}
+
+.ear-page .practice-options {
+  justify-self: end;
+  width: min(100%, 760px);
+}
+
+.ear-page .practice-options summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--wire) 48%, transparent);
+  border-radius: 9px;
+  color: var(--graphite);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ear-page .practice-options summary::-webkit-details-marker { display: none; }
+.ear-page .practice-options summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ear-page .practice-options summary::after { color: var(--accent); content: '＋'; font-weight: 800; }
+.ear-page .practice-options[open] { grid-column: 1 / -1; width: 100%; }
+.ear-page .practice-options[open] summary::after { content: '−'; }
+.ear-page .practice-options summary > span { font-weight: 740; }
+.ear-page .practice-options summary > small { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+
+.ear-setup-row {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  gap: 18px;
+  margin-top: 8px;
+  padding: 15px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--recess) 62%, transparent);
+}
+
+.ear-setup-row fieldset { min-width: 0; padding: 0; border: 0; }
+.ear-setup-row legend { margin-bottom: 7px; font-weight: 650; }
+.ear-string-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.ear-string-buttons label { position: relative; }
+.ear-string-buttons input { position: absolute; opacity: 0; }
+.ear-string-buttons span { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--wire); border-radius: 50%; background: var(--sheet); font-weight: 700; }
+.ear-string-buttons input:checked + span { border-color: var(--accent); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent); }
+.ear-string-buttons input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.ear-stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.36fr) minmax(0, 1fr);
+  min-height: 350px;
+}
+
+.ear-cue {
+  --color-ink: var(--sidebar-ink);
+  --color-muted: var(--sidebar-muted);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px clamp(24px, 3vw, 42px);
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+}
+
+.ear-cue::after {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - 46px);
+  right: -22px;
+  width: 23px;
+  height: 92px;
+  background: var(--sidebar);
+  clip-path: polygon(0 0, 100% 16%, 100% 84%, 0 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.ear-cue .eyebrow { margin-bottom: 10px; color: var(--gold); }
+.ear-cue h2 { max-width: 12ch; margin-bottom: 16px; color: var(--sidebar-ink); font-size: clamp(2.25rem, 3.6vw, 4.2rem); line-height: 0.98; letter-spacing: -0.055em; }
+.ear-stage[data-phase='complete'] .ear-cue h2 { font-size: clamp(4.5rem, 7vw, 7rem); }
+.ear-cue .ear-feedback { max-width: 100%; white-space: normal; }
+.attempt-count { margin-top: 8px; color: var(--sidebar-muted); font-size: 0.82rem; }
+
+.ear-primary-action {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 24px;
+  font-size: 1.08rem;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.24);
+}
+
+.ear-neck-stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 350px;
+  place-items: center;
+  padding: 28px clamp(24px, 3vw, 48px);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--gold) 10%, transparent), transparent 22%),
+    var(--sheet);
+}
+
+.ear-fretboard > svg {
+  width: 100%;
+  height: clamp(270px, 34vh, 360px);
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ear-silent-neck {
+  display: grid;
+  width: min(100%, 1050px);
+  gap: 22px;
+  place-items: center;
+}
+
+.silent-strings {
+  display: grid;
+  width: 100%;
+  gap: 22px;
+  padding: 24px 0;
+}
+
+.silent-strings span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--graphite) 38%, transparent) 8%, color-mix(in srgb, var(--graphite) 38%, transparent) 92%, transparent);
+}
+
+.silent-strings span:nth-child(2) { height: 1.3px; }
+.silent-strings span:nth-child(3) { height: 1.6px; }
+.silent-strings span:nth-child(4) { height: 1.9px; }
+.silent-strings span:nth-child(5) { height: 2.2px; }
+.silent-strings span:nth-child(6) { height: 2.5px; }
+.ear-silent-neck p { max-width: 360px; margin: 0; color: var(--muted); font-size: 0.92rem; text-align: center; }
+
+.ear-controls {
+  min-height: 58px;
+  justify-content: flex-end;
+  padding: 8px 14px;
+  border-top: 1px solid var(--rule-soft);
+  background: color-mix(in srgb, var(--recess) 28%, var(--sheet));
+}
+
+.ear-controls:empty { display: none; }
+.ear-session-summary { flex: 0 0 auto; margin-top: 12px; padding: 14px 20px; box-shadow: none; }
+.ear-session-summary h2 { margin-bottom: 8px; font-size: 1rem; }
+.ear-session-summary dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+.ear-session-summary dl div { display: grid; border-right: 1px solid var(--rule-soft); }
+.ear-session-summary dl div:last-child { border: 0; }
+.ear-session-summary dt { color: var(--muted); }
+.ear-session-summary dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .ear-stage { grid-template-columns: minmax(235px, 0.34fr) minmax(0, 1fr); min-height: 285px; }
+  .ear-cue { padding: 24px 22px; }
+  .ear-cue h2 { font-size: clamp(1.9rem, 3.7vw, 3rem); }
+  .ear-primary-action { min-height: 52px; margin-top: 18px; }
+  .ear-neck-stage { min-height: 285px; padding: 18px 22px; }
+  .ear-fretboard > svg { height: 235px; }
+  .silent-strings { gap: 17px; }
+}
+
+@media (max-height: 800px) and (min-width: 721px) {
+  .ear-page-heading { margin-bottom: 8px; }
+  .ear-page-heading p { display: none; }
+  .ear-toolbar { min-height: 48px; padding-block: 4px; }
+  .ear-tabs button, .ear-page .practice-options summary { min-height: 40px; }
+  .ear-stage, .ear-neck-stage { min-height: 245px; }
+  .ear-cue { padding-block: 18px; }
+  .ear-cue .eyebrow { margin-bottom: 5px; }
+  .ear-cue h2 { margin-bottom: 9px; font-size: 2.3rem; }
+  .ear-primary-action { min-height: 46px; margin-top: 12px; }
+  .ear-fretboard > svg { height: 210px; }
+  .ear-controls { min-height: 48px; padding-block: 4px; }
+  .ear-session-summary { padding-block: 8px; }
+}
+
+@media (max-height: 500px) and (min-width: 721px) {
+  .ear-cue h2 { font-size: 1.9rem; }
+}
+
+@media (max-width: 720px) {
+  .ear-page-heading { align-items: flex-start; }
+  .ear-page-heading p { font-size: 0.9rem; }
+  .ear-heading-meta { width: 100%; justify-content: space-between; }
+  .ear-toolbar { grid-template-columns: 1fr; }
+  .ear-tabs { width: 100%; }
+  .ear-tabs button { flex: 1 1 0; }
+  .ear-page .practice-options { width: 100%; }
+  .ear-page .practice-options[open] { grid-column: 1; }
+  .ear-page .practice-options summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ear-page .practice-options summary > small { text-align: right; }
+  .ear-setup-row { grid-template-columns: 1fr; }
+  .ear-stage { grid-template-columns: 1fr; }
+  .ear-cue { min-height: 290px; padding: 26px 24px; }
+  .ear-cue::after { display: none; }
+  .ear-cue h2 { max-width: 15ch; font-size: clamp(2.3rem, 11vw, 3.5rem); }
+  .ear-neck-stage { min-height: 210px; padding: 14px; }
+  .ear-fretboard > svg { height: 230px; }
+  .ear-silent-neck { gap: 14px; }
+  .silent-strings { gap: 13px; padding: 12px 0; }
+  .ear-controls .button { flex: 1 1 140px; }
+  .ear-session-summary dl { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}

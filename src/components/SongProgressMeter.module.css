@@ -1,0 +1,38 @@
+.meter {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.label {
+  overflow: hidden;
+  color: var(--graphite);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(5px, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+
+.track > span {
+  height: 5px;
+  border: 1px solid color-mix(in srgb, var(--wire) 48%, transparent);
+  border-radius: 999px;
+  background: var(--recess);
+}
+
+.track > .reached {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.compact { gap: 4px; }
+.compact .label { color: var(--muted); font-size: 0.76rem; }
+.compact .track > span { height: 4px; }

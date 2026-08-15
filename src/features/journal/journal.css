@@ -1,0 +1,74 @@
+.journal-page { align-content: start; }
+.journal-heading { margin-bottom: 18px; }
+.journal-dashboard { display: grid; grid-template-columns: 1.35fr repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+.journal-stat { display: grid; min-width: 0; align-content: center; padding: 22px 20px; border-left: 1px solid var(--rule-soft); }
+.journal-stat:first-child { border-left: 0; }
+.journal-stat strong { font-family: 'Geologica Variable', sans-serif; font-size: clamp(2.1rem, 4vw, 4.2rem); font-variation-settings: 'SHRP' 18; font-weight: 590; line-height: 0.95; letter-spacing: -0.055em; }
+.journal-stat span { margin-top: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 650; }
+.primary-stat strong { color: var(--accent); }
+.streak-stat { background: color-mix(in srgb, var(--accent-wash) 52%, transparent); }
+.streak-message { margin: 0; padding: 12px 4px; color: var(--muted); font-size: 0.88rem; }
+
+.journal-first-run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 0.55fr);
+  align-items: center;
+  gap: 32px;
+  padding: 32px 34px;
+}
+
+.journal-first-run h2 { margin-bottom: 10px; }
+.journal-first-run p { max-width: 56ch; margin-bottom: 20px; color: var(--muted); }
+
+.journal-preview-stats {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--recess) 46%, transparent);
+  list-style: none;
+}
+
+.journal-preview-stats li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.journal-preview-stats strong { color: var(--wire); font-family: 'Geologica Variable', sans-serif; font-size: 1.5rem; line-height: 1; }
+.journal-preview-stats span { color: var(--muted); font-size: 0.82rem; }
+.recent-sessions { display: grid; gap: 12px; margin-top: 16px; }
+.recent-sessions > header { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.recent-sessions > header h2 { margin: 0; }
+.recent-sessions > header > span { color: var(--muted); font-size: 0.85rem; }
+.recent-sessions ol { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.recent-session { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-width: 0; overflow: hidden; }
+.session-when { display: grid; align-content: center; padding: 16px 18px; border-right: 1px solid var(--rule-soft); background: color-mix(in srgb, var(--recess) 58%, transparent); }
+.session-when time { font-weight: 750; }
+.session-when span { color: var(--muted); font-size: 0.78rem; }
+.session-when strong { margin-top: 5px; color: var(--accent); font-size: 1.25rem; }
+.session-reflection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 0.7fr); align-items: center; gap: 22px; padding: 14px 18px; }
+.journal-ratings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.journal-rating { display: grid; gap: 3px; }
+.journal-rating > span:first-child { color: var(--muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.rating-stars { display: flex; gap: 2px; white-space: nowrap; }
+.rating-stars i { color: color-mix(in srgb, var(--wire) 44%, transparent); font-size: 0.88rem; font-style: normal; }
+.rating-stars i.filled { color: var(--accent); }
+.session-reflection blockquote { min-width: 0; margin: 0; padding-left: 13px; border-left: 2px solid var(--accent); color: var(--graphite); font-size: 0.88rem; overflow-wrap: anywhere; }
+.no-reflection { grid-column: 1 / -1; color: var(--muted); font-size: 0.84rem; }
+
+@media (max-width: 1000px) {
+  .journal-dashboard { grid-template-columns: 1.25fr repeat(2, minmax(0, 1fr)); }
+  .journal-stat:nth-child(4) { border-left: 0; border-top: 1px solid var(--rule-soft); }
+  .journal-stat:nth-child(n + 4) { border-top: 1px solid var(--rule-soft); }
+  .session-reflection { grid-template-columns: 1fr; gap: 10px; }
+}
+
+@media (max-width: 720px) {
+  .journal-first-run { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+  .journal-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journal-stat { padding: 17px 14px; border-top: 1px solid var(--rule-soft); }
+  .journal-stat:first-child { grid-column: 1 / -1; border-top: 0; }
+  .journal-stat:nth-child(even) { border-left: 0; }
+  .recent-session { grid-template-columns: 1fr; }
+  .session-when { grid-template-columns: 1fr auto; align-items: baseline; border-right: 0; border-bottom: 1px solid var(--rule-soft); }
+  .session-when span { grid-column: 1; }
+  .session-when strong { grid-column: 2; grid-row: 1 / span 2; }
+  .journal-ratings { gap: 8px; }
+}

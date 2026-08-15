@@ -1,0 +1,120 @@
+.wrapper {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 22rem);
+  color: var(--color-ink, var(--graphite, #172022));
+  font-family: var(--font-body, 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.readout,
+.confidence {
+  color: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 12px;
+  overflow: hidden;
+  background: var(--color-surface-subtle, var(--recess, #e9edec));
+  border: 1px solid var(--color-border, var(--wire, #7b8785));
+  border-radius: 4px;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+  transform: scaleX(var(--level));
+  transform-origin: left;
+  transition: transform 80ms linear;
+}
+
+.threshold {
+  position: absolute;
+  z-index: 2;
+  top: -2px;
+  bottom: -2px;
+  left: calc(var(--threshold) * 100%);
+  width: 2px;
+  background: var(--color-ink, var(--graphite, #172022));
+}
+
+.clipZone {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--clip-zone);
+  border-left: 1px dashed var(--color-danger, var(--danger, #9a3f49));
+  background: color-mix(in srgb, var(--color-danger, var(--danger, #9a3f49)) 12%, transparent);
+}
+
+.vertical {
+  width: fit-content;
+  grid-template-columns: 28px auto;
+  grid-template-rows: auto 7.5rem auto;
+}
+
+.vertical .labelRow {
+  grid-column: 1 / -1;
+}
+
+.vertical .track {
+  grid-column: 1;
+  grid-row: 2;
+  width: 14px;
+  height: 7.5rem;
+  justify-self: center;
+}
+
+.vertical .fill {
+  transform: scaleY(var(--level));
+  transform-origin: bottom;
+}
+
+.vertical .threshold {
+  inset: auto -2px calc(var(--threshold) * 100%) -2px;
+  width: auto;
+  height: 2px;
+}
+
+.vertical .clipZone {
+  inset: 0 0 auto;
+  width: auto;
+  height: var(--clip-zone);
+  border-top: 0;
+  border-left: 0;
+  border-bottom: 1px dashed var(--color-danger, var(--danger, #9a3f49));
+}
+
+.vertical .confidence {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  max-width: 8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}
+
+:global(:root[data-motion='reduce']) .fill {
+  transition: none;
+}

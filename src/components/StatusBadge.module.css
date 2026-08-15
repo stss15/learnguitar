@@ -1,0 +1,48 @@
+.badge {
+  --_status-color: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  gap: 7px;
+  padding: 3px 9px;
+  color: var(--_status-color);
+  background: color-mix(in srgb, var(--_status-color) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--_status-color) 32%, transparent);
+  border-radius: 999px;
+  font: 600 0.8125rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+  white-space: nowrap;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.neutral {
+  --_status-color: var(--color-ink, var(--graphite, #172022));
+}
+
+.accent {
+  --_status-color: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+}
+
+.positive {
+  --_status-color: var(--color-positive, var(--positive, #2e6b4f));
+}
+
+.warning {
+  --_status-color: var(--color-warning, var(--caution, #8a5a16));
+}
+
+.danger {
+  --_status-color: var(--color-danger, var(--danger, #9a3f49));
+}
+
+.uncertain {
+  --_status-color: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  border-style: dashed;
+}

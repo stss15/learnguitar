@@ -1,0 +1,158 @@
+.figure {
+  width: 100%;
+  margin: 0;
+  color: var(--color-ink, var(--graphite, #172022));
+  font-family: var(--font-body, 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+}
+
+.rail {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.segment {
+  fill: transparent;
+}
+
+.activeSegment {
+  fill: var(--color-accent-soft, var(--accent-wash, var(--string-wash, #dcebed)));
+}
+
+.doneSegment {
+  fill: color-mix(in srgb, var(--color-ink, var(--graphite, #172022)) 9%, transparent);
+}
+
+.string {
+  stroke: color-mix(in srgb, var(--color-ink, var(--graphite, #172022)) 58%, transparent);
+  stroke-linecap: round;
+}
+
+.divider {
+  stroke: color-mix(in srgb, var(--color-border, var(--wire, #7b8785)) 64%, transparent);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+
+.beat {
+  stroke: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+  stroke-width: 2;
+  transition: x1 80ms linear, x2 80ms linear;
+  vector-effect: non-scaling-stroke;
+}
+
+.beatActive {
+  animation: beatPulse 180ms ease-out;
+}
+
+.correctEvent {
+  fill: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+  stroke: var(--color-surface, var(--sheet, #ffffff));
+  stroke-width: 1.5;
+}
+
+.wrongEvent,
+.missedEvent {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.wrongEvent {
+  stroke: var(--color-danger, var(--danger, #9a3f49));
+}
+
+.missedEvent {
+  stroke: var(--color-warning, var(--caution, #8a5a16));
+}
+
+.uncertainEvent {
+  fill: var(--color-surface, var(--sheet, #ffffff));
+  stroke: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  stroke-dasharray: 2 2;
+  stroke-width: 2;
+}
+
+.labels {
+  display: flex;
+  width: calc(100% - 32px);
+  margin: 7px 16px 0;
+}
+
+.segmentLabel {
+  flex: 0 0 var(--segment-size);
+  min-width: 0;
+  padding: 0 8px;
+  border-left: 1px solid color-mix(in srgb, var(--color-border, var(--wire, #7b8785)) 45%, transparent);
+}
+
+.segmentLabel:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.segmentLabel strong,
+.segmentLabel small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.segmentLabel strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.segmentLabel small {
+  margin-top: 2px;
+  color: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  font-size: 0.75rem;
+}
+
+.activeLabel strong {
+  color: var(--color-accent, var(--accent, #a43220));
+}
+
+.doneLabel strong,
+.doneLabel small {
+  color: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+}
+
+.doneTick {
+  margin-right: 5px;
+  font-size: 0.8em;
+}
+
+@keyframes beatPulse {
+  0% {
+    opacity: 1;
+    stroke-width: 5;
+  }
+  100% {
+    opacity: 0.9;
+    stroke-width: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat {
+    transition: none;
+  }
+
+  .beatActive {
+    animation: none;
+    stroke-width: 3;
+  }
+}
+
+:global(:root[data-motion='reduce']) .beat {
+  transition: none;
+}
+
+:global(:root[data-motion='reduce']) .beatActive {
+  animation: none;
+  stroke-width: 3;
+}

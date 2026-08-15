@@ -1,0 +1,511 @@
+.focus-session {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(18px, 2.8vh, 28px) clamp(24px, 3.8vw, 54px);
+  background: var(--room);
+}
+
+.focus-session > *,
+.focus-header > *,
+.focus-choice-stage > *,
+.focus-ready-stage > *,
+.focus-active-stage > *,
+.reflection-stage > *,
+.focus-controls > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.focus-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 48px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--wire) 30%, transparent);
+}
+
+.focus-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--graphite);
+  font-family: 'Geologica Variable', sans-serif;
+  font-weight: 650;
+}
+
+.focus-header > div:nth-child(2) { display: grid; justify-items: center; }
+.focus-header > div:nth-child(2) span { color: var(--muted); font-size: 0.78rem; }
+.focus-header > :last-child { justify-self: end; }
+
+.focus-choice-stage,
+.focus-ready-stage,
+.focus-active-stage,
+.reflection-stage {
+  width: 100%;
+  min-height: 0;
+  align-self: stretch;
+}
+
+.focus-choice-stage {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.82fr) minmax(480px, 1.18fr);
+  align-items: center;
+  gap: clamp(44px, 7vw, 96px);
+  padding-block: clamp(24px, 5vh, 54px);
+}
+
+.focus-choice-intro h1,
+.ready-copy h1,
+.focus-instruction h1,
+.reflection-summary h1 {
+  max-width: 720px;
+  margin-bottom: 14px;
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  line-height: 0.98;
+}
+
+.focus-choice-intro h1 {
+  max-width: 520px;
+  margin-top: 10px;
+  font-size: clamp(2.45rem, 4.25vw, 4.3rem);
+  line-height: 1.02;
+}
+
+.focus-choice-intro p,
+.ready-copy > p,
+.focus-instruction > p,
+.reflection-summary > p {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+}
+
+.activity-choice-list { display: grid; gap: 12px; }
+.song-choice-list {
+  max-height: min(680px, calc(100dvh - 220px));
+  align-self: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 8px 2px 2px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.song-choice-list .activity-choice { min-height: 84px; padding: 12px 15px; }
+
+.activity-choice {
+  width: 100%;
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 17px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--wire) 42%, transparent);
+  border-radius: 9px;
+  background: var(--sheet);
+  color: var(--graphite);
+  text-align: left;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.activity-choice:hover {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  transform: translateX(3px);
+}
+
+.activity-choice > span:nth-child(2) { min-width: 0; }
+.activity-choice strong,
+.activity-choice small { display: block; }
+.activity-choice strong { font-family: 'Geologica Variable', sans-serif; font-size: 1.08rem; }
+.activity-choice small { margin-top: 5px; color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+.activity-choice small + span { margin-top: 9px; }
+
+/* Styled as a keycap because the matching number key really does select it. */
+.choice-number {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--wire) 65%, transparent);
+  border-radius: 7px;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--wire) 42%, transparent);
+  background: var(--room);
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.activity-choice:hover .choice-number {
+  border-color: var(--accent);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+
+.choice-hint {
+  display: block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.choice-hint kbd {
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--wire) 60%, transparent);
+  border-radius: 5px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--wire) 42%, transparent);
+  background: var(--sheet);
+  font-family: ui-monospace, monospace;
+  font-size: 0.82em;
+}
+
+.choice-arrow { color: var(--accent); font-size: 1.35rem; }
+
+.focus-ready-stage {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.35fr) minmax(300px, 0.65fr);
+  align-items: center;
+  gap: clamp(42px, 7vw, 92px);
+  padding-block: clamp(28px, 6vh, 64px);
+}
+
+.back-choice {
+  min-height: 40px;
+  margin-bottom: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.back-choice:hover { color: var(--graphite); }
+.unassessed-note { display: inline-block; margin-top: 18px; color: var(--muted); font-family: ui-monospace, monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.ready-action {
+  display: grid;
+  width: min(100%, 340px);
+  justify-self: end;
+  align-content: start;
+  gap: 12px;
+}
+
+.ready-action .button { width: 100%; }
+
+.focus-active-stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.72fr) minmax(430px, 1.28fr);
+  align-content: center;
+  gap: clamp(32px, 5vw, 66px);
+  padding-block: 28px;
+}
+
+.focus-instruction { align-self: center; }
+.focus-instruction h1 { font-size: clamp(2.5rem, 4.6vw, 4.6rem); }
+.active-actions { margin-top: 26px; }
+
+/* With a shape to show, the stage becomes two rows: copy above, neck below.
+   The neck takes the space the empty stage used to waste. */
+.focus-ready-stage.has-diagram,
+.focus-active-stage.has-diagram {
+  align-content: start;
+  align-items: start;
+  row-gap: clamp(18px, 3vh, 34px);
+  padding-block: clamp(16px, 3vh, 32px);
+}
+
+.focus-ready-stage.has-diagram .ready-action { align-self: center; }
+
+.activity-diagram {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Bound the neck by height, not width: its aspect ratio changes with the fret
+   span, and the rail and controls below it must stay on screen. The SVG keeps
+   its own ratio, so width follows from the height it is given. */
+.activity-diagram svg {
+  width: auto;
+  max-width: 100%;
+  height: min(20vh, 230px);
+  min-height: 0;
+}
+
+/* Getting ready carries less below it than the running stage does, so the shape
+   you are about to study gets the extra height. */
+.focus-ready-stage .activity-diagram svg { height: min(26vh, 268px); }
+
+/* Where the stage cannot afford the neck, drop it rather than push the rail and
+   session controls off screen. At these sizes it would be a thumbnail anyway,
+   and the full board is one tap away in Learn. */
+@media (max-height: 620px), (max-width: 720px) {
+  .activity-diagram { display: none; }
+}
+
+.activity-diagram figcaption {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+@media (max-height: 820px) {
+  .focus-ready-stage.has-diagram h1,
+  .focus-active-stage.has-diagram h1 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+  .focus-ready-stage.has-diagram,
+  .focus-active-stage.has-diagram { row-gap: 14px; padding-block: 12px; }
+  .focus-ready-stage.has-diagram .back-choice { margin-bottom: 10px; }
+  .activity-diagram { gap: 6px; }
+  .activity-diagram figcaption { font-size: 0.72rem; }
+}
+
+/* The session rail sits below every stage so the four blocks stay visible while
+   choosing and getting ready, not only while the clock runs. */
+.focus-session-rail { align-self: end; margin-top: clamp(10px, 2vh, 20px); }
+
+.call-repeat-game {
+  display: grid;
+  gap: 11px;
+  margin-top: 17px;
+  padding: 15px 17px;
+}
+
+.call-game-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 0.8fr);
+  align-items: end;
+  gap: 16px;
+}
+
+.call-game-heading > div { min-width: 0; }
+.call-game-heading .eyebrow { margin-bottom: 2px; }
+.call-game-heading strong { font-family: 'Geologica Variable', sans-serif; font-size: 1.05rem; }
+.call-game-heading .field { gap: 3px; }
+.call-game-heading .field > span { color: var(--muted); font-size: 0.76rem; }
+.call-game-heading select { min-height: 38px; padding-block: 5px; font-size: 0.84rem; }
+
+.call-progress {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.call-progress > span {
+  height: 7px;
+  flex: 1 1 0;
+  border: 1px solid color-mix(in srgb, var(--wire) 50%, transparent);
+  border-radius: 999px;
+  background: var(--recess);
+}
+
+.call-progress .matched { border-color: var(--accent); background: var(--accent); }
+.call-repeat-game .button { min-height: 38px; padding-block: 6px; }
+.call-repeat-game .quiet { font-size: 0.78rem; }
+.call-repeat-game + .active-actions { margin-top: 12px; }
+.warmup-metronome { display: grid; grid-template-columns: 150px auto minmax(150px, 1fr); align-items: end; gap: 12px; max-width: 620px; margin-top: 18px; padding: 13px 14px; background: color-mix(in srgb, var(--recess) 66%, transparent); }
+.warmup-metronome .field { gap: 4px; }
+.warmup-metronome .field > span { color: var(--muted); font-size: 0.76rem; }
+.warmup-metronome .field > div { display: grid; grid-template-columns: minmax(70px, 1fr) auto; align-items: center; gap: 7px; }
+.warmup-metronome input { min-height: 40px; padding-block: 6px; }
+.warmup-metronome .button { min-height: 40px; }
+.warmup-metronome small { align-self: center; color: var(--muted); font-size: 0.78rem; }
+
+.focus-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 66px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--wire) 30%, transparent);
+}
+
+.focus-controls > span { color: var(--muted); font-size: 0.86rem; }
+.focus-controls > div { display: flex; align-items: center; gap: 8px; }
+
+.focus-reflection { grid-template-rows: auto minmax(0, 1fr); }
+.reflection-stage {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.15fr) minmax(360px, 0.85fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 110px);
+  padding-block: clamp(34px, 8vh, 90px);
+}
+
+.reflection-time { display: flex; align-items: baseline; gap: 12px; margin-top: 28px; }
+.reflection-time strong { color: var(--accent); font-family: 'Geologica Variable', sans-serif; font-size: clamp(3.2rem, 7vw, 6.4rem); font-variation-settings: 'SHRP' 18; font-weight: 580; line-height: 0.85; letter-spacing: -0.06em; }
+.reflection-time span { color: var(--muted); font-weight: 650; }
+.reflection-note { display: grid; gap: 14px; padding: 24px; }
+.reflection-note textarea { min-height: 86px; resize: none; }
+.reflection-ratings { display: grid; gap: 11px; }
+.reflection-rating { min-width: 0; margin: 0; padding: 0; border: 0; }
+.reflection-rating legend { margin-bottom: 5px; font-weight: 750; }
+.reflection-rating > div { display: grid; grid-template-columns: repeat(5, minmax(42px, 1fr)); gap: 5px; }
+.reflection-rating label { position: relative; display: grid; min-width: 0; min-height: 42px; place-items: center; cursor: pointer; }
+.reflection-rating input { position: absolute; width: 1px; min-height: 1px; opacity: 0; }
+.reflection-rating label > span[aria-hidden] { display: grid; width: 100%; min-height: 42px; place-items: center; border: 1px solid var(--rule); border-radius: 6px; color: var(--wire); font-size: 1.15rem; }
+.reflection-rating input:checked + span { border-color: var(--accent); background: var(--accent-wash); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.reflection-rating input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.reflection-rating > small { display: flex; justify-content: space-between; margin-top: 3px; color: var(--muted); font-size: 0.67rem; }
+.dialog .reflection-ratings { margin-block: 14px; }
+.dialog .reflection-rating > div { grid-template-columns: repeat(5, minmax(48px, 1fr)); }
+
+.focus-complete {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: auto;
+  padding: 40px;
+  background: var(--room);
+  text-align: center;
+}
+
+.focus-complete > svg { margin-bottom: 24px; }
+.focus-complete h1 { max-width: 720px; margin-bottom: 10px; font-size: clamp(2.6rem, 5vw, 4.2rem); }
+.focus-complete p { margin: 0 0 20px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .focus-session { padding-inline: 24px; }
+  .focus-choice-stage { grid-template-columns: 0.82fr 1.18fr; gap: 28px; }
+  .focus-ready-stage, .reflection-stage { gap: 34px; }
+  .activity-choice { min-height: 100px; padding: 15px; }
+}
+
+@media (max-width: 900px) {
+  .focus-session { padding-inline: 18px; }
+  .focus-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .focus-choice-stage { grid-template-columns: minmax(210px, 0.68fr) minmax(0, 1.32fr); gap: 20px; }
+  .focus-choice-intro,
+  .activity-choice-list,
+  .ready-copy,
+  .ready-action,
+  .focus-timers,
+  .focus-instruction,
+  .reflection-summary,
+  .reflection-note { min-width: 0; }
+  .focus-choice-intro h1,
+  .ready-copy h1,
+  .focus-instruction h1,
+  .reflection-summary h1 { font-size: clamp(2.15rem, 5.5vw, 2.8rem); }
+  .focus-choice-intro p,
+  .ready-copy > p,
+  .focus-instruction > p,
+  .reflection-summary > p { font-size: 0.96rem; }
+  .activity-choice { min-height: 92px; gap: 12px; padding: 12px; }
+  .activity-choice strong { font-size: 0.98rem; }
+  .activity-choice small { font-size: 0.82rem; }
+  .focus-ready-stage { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 22px; }
+  .focus-active-stage { grid-template-columns: minmax(210px, 0.7fr) minmax(0, 1.3fr); gap: 24px; }
+  .call-repeat-game { gap: 8px; margin-top: 11px; padding: 11px 12px; }
+  .call-game-heading { grid-template-columns: minmax(0, 1fr) minmax(145px, 0.78fr); gap: 10px; }
+  .call-game-heading strong { font-size: 0.95rem; }
+  .call-game-heading select { min-height: 34px; padding: 3px 6px; font-size: 0.78rem; }
+  .call-repeat-game .button { min-height: 34px; padding: 5px 9px; font-size: 0.8rem; }
+  .call-repeat-game .quiet { font-size: 0.72rem; }
+  .reflection-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 24px; }
+  .reflection-note { padding: 20px; }
+  .focus-controls { gap: 12px; }
+  .focus-controls .button { min-height: 40px; padding: 7px 10px; font-size: 0.84rem; }
+}
+
+@media (max-width: 720px) {
+  .focus-session {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto auto auto;
+    padding: 14px;
+  }
+
+  .focus-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+
+  .focus-brand span { display: none; }
+  .focus-header > div:nth-child(2) { min-width: 0; justify-items: start; }
+  .focus-header > div:nth-child(2) span,
+  .focus-header > div:nth-child(2) strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .focus-choice-stage,
+  .focus-ready-stage,
+  .focus-active-stage,
+  .reflection-stage {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 22px;
+    padding-block: 22px;
+  }
+
+  .focus-choice-intro h1,
+  .ready-copy h1,
+  .focus-instruction h1,
+  .reflection-summary h1 { font-size: clamp(2.1rem, 10vw, 3.1rem); }
+  .ready-action { width: 100%; justify-self: stretch; }
+  .song-choice-list { width: 100%; max-height: min(56dvh, 540px); }
+  .call-game-heading { grid-template-columns: 1fr; }
+  .warmup-metronome { grid-template-columns: 1fr 1fr; }
+  .warmup-metronome small { grid-column: 1 / -1; }
+  .focus-controls { align-items: stretch; flex-direction: column; padding-block: 12px; }
+  .focus-controls > div { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .focus-controls .button { min-width: 0; min-height: 48px; padding-inline: 6px; font-size: 0.78rem; }
+}
+
+@media (max-height: 740px) {
+  .focus-session { padding-block: 14px; }
+  .focus-header { padding-bottom: 10px; }
+  .focus-choice-stage, .focus-ready-stage, .reflection-stage { padding-block: 18px; }
+  .focus-choice-intro h1, .ready-copy h1, .reflection-summary h1 { font-size: 2.7rem; }
+  .activity-choice { min-height: 86px; padding-block: 12px; }
+  .focus-controls { min-height: 56px; padding-top: 8px; }
+  .back-choice { margin-bottom: 14px; }
+}
+
+/* A landscape phone or a very short window. Everything that competes with the
+   block rail and the session controls gives up height first, so the controls
+   stay reachable without scrolling. Touch target sizes are left alone. */
+@media (max-height: 560px) {
+  .focus-session { padding-block: 10px; }
+  .focus-header { min-height: 36px; padding-bottom: 8px; }
+  .focus-choice-stage,
+  .focus-ready-stage,
+  .focus-active-stage,
+  .reflection-stage { gap: 18px; padding-block: 8px; }
+  .focus-choice-intro h1,
+  .ready-copy h1,
+  .focus-instruction h1,
+  .reflection-summary h1 { margin-bottom: 6px; font-size: 1.75rem; }
+  .focus-choice-intro p,
+  .ready-copy > p,
+  .focus-instruction > p,
+  .reflection-summary > p { font-size: 0.86rem; }
+  .focus-choice-intro h1 { margin-top: 0; }
+  .choice-hint { display: none; }
+  .activity-choice { min-height: 62px; gap: 10px; padding: 8px 11px; }
+  .activity-choice-list { gap: 8px; }
+  .back-choice { min-height: 28px; margin-bottom: 8px; }
+  .warmup-metronome { gap: 9px; margin-top: 10px; padding: 9px 11px; }
+  .active-actions { margin-top: 12px; }
+  .focus-session-rail { margin-top: 4px; }
+  .focus-session-rail svg { height: 44px; }
+  .focus-controls { min-height: 48px; padding-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-choice { transition: none; }
+  .activity-choice:hover { transform: none; }
+}

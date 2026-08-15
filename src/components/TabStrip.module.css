@@ -1,0 +1,114 @@
+.figure {
+  width: 100%;
+  margin: 0;
+  color: var(--color-ink, var(--graphite, #172022));
+}
+
+.scroller {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--color-border, var(--wire, #7b8785)) transparent;
+}
+
+.scroller:focus-visible {
+  outline: 3px solid var(--focus, #1d5962);
+  outline-offset: -3px;
+}
+
+.grid {
+  display: grid;
+  min-width: max-content;
+  padding: 5px 10px 6px 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 38px repeat(var(--step-count), 52px);
+  min-height: 24px;
+}
+
+.tuningLabel {
+  position: sticky;
+  z-index: 3;
+  left: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  background: var(--color-surface, var(--sheet, #ffffff));
+  font: 600 0.8125rem/1 var(--font-body, 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 24px;
+}
+
+.cell::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  content: '';
+  background: color-mix(in srgb, var(--color-ink, var(--graphite, #172022)) 52%, transparent);
+}
+
+.currentColumn {
+  background: var(--color-accent-soft, var(--accent-wash, var(--string-wash, #dcebed)));
+}
+
+.currentColumn:first-of-type {
+  border-radius: 6px 6px 0 0;
+}
+
+.noteCell::after {
+  position: absolute;
+  inset: 5px 7px;
+  content: '';
+  background: var(--color-surface, var(--sheet, #ffffff));
+  border-radius: 4px;
+}
+
+.fret {
+  position: relative;
+  z-index: 2;
+  min-width: 22px;
+  padding: 1px 3px;
+  color: var(--color-ink, var(--graphite, #172022));
+  background: var(--color-surface, var(--sheet, #ffffff));
+  font: 700 0.875rem/1.25 var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, monospace);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.currentColumn.noteCell .fret {
+  color: var(--color-on-accent, var(--accent-ink, #ffffff));
+  background: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+}
+
+.currentColumn.noteCell .fret::before,
+.currentColumn.noteCell .fret::after {
+  color: currentColor;
+  font-weight: 500;
+}
+
+.currentColumn.noteCell .fret::before {
+  content: '[';
+}
+
+.currentColumn.noteCell .fret::after {
+  content: ']';
+}
+
+@media (max-height: 800px) {
+  .grid { padding-block: 3px 4px; }
+  .row,
+  .cell { min-height: 18px; }
+  .row { grid-template-columns: 32px repeat(var(--step-count), 44px); }
+  .fret { font-size: 0.78rem; }
+}

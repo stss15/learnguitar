@@ -1,0 +1,203 @@
+.figure {
+  width: 100%;
+  margin: 0;
+}
+
+.fretboard {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 230px;
+  color: var(--color-ink, var(--graphite, #172022));
+  background: var(--color-surface, var(--sheet, #ffffff));
+  border: 1px solid color-mix(in srgb, var(--color-border, var(--wire, #7b8785)) 70%, transparent);
+  border-radius: 10px;
+}
+
+.board {
+  fill: var(--board, #dbe2e1);
+  stroke: var(--color-border, var(--wire, #7b8785));
+  stroke-width: 1.5;
+}
+
+.string {
+  stroke: color-mix(in srgb, var(--color-ink, var(--graphite, #172022)) 68%, transparent);
+  stroke-linecap: round;
+}
+
+.fretWire {
+  stroke: var(--fret-wire, #6f7c7a);
+  stroke-width: 2;
+}
+
+.nut {
+  stroke: var(--color-ink, var(--graphite, #172022));
+  stroke-width: 8;
+}
+
+.inlay {
+  fill: var(--fret-inlay, #7b8785);
+}
+
+.fretNumber,
+.openLabel,
+.tuningLabel {
+  fill: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  font-family: var(--font-body, 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.openLabel {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.tuningLabel {
+  fill: var(--color-ink, var(--graphite, #172022));
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.markerDisc {
+  fill: var(--color-surface, var(--sheet, #ffffff));
+  stroke: var(--color-border, var(--wire, #7b8785));
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.marker {
+  pointer-events: none;
+}
+
+.default .markerDisc {
+  fill: var(--color-surface, var(--sheet, #ffffff));
+}
+
+.markerText {
+  fill: var(--color-ink, var(--graphite, #172022));
+  font-family: var(--font-body, 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.noteName {
+  font-size: 18px;
+}
+
+.interval {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rootRing {
+  fill: none;
+  stroke: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.current .markerDisc,
+.correct .markerDisc {
+  fill: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+  stroke: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+}
+
+.current .markerText,
+.correct .markerText {
+  fill: var(--color-on-accent, var(--accent-ink, #ffffff));
+}
+
+.currentHalo {
+  fill: var(--color-accent-soft, var(--accent-wash, var(--string-wash, #dcebed)));
+  stroke: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+  stroke-width: 1.5;
+  transform-origin: center;
+  animation: targetPulse 1.8s ease-in-out infinite;
+}
+
+.pointer {
+  fill: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+}
+
+.next .markerDisc {
+  fill: var(--color-surface, var(--sheet, #ffffff));
+  stroke: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  stroke-dasharray: 4 3;
+}
+
+.nextRing {
+  fill: none;
+  stroke: var(--color-muted, var(--muted, var(--graphite-muted, #5d6969)));
+  stroke-dasharray: 2 4;
+  stroke-width: 1;
+}
+
+.previous .markerDisc {
+  fill: var(--color-surface-subtle, var(--recess, #e9edec));
+  stroke: var(--color-positive, var(--positive, #2e6b4f));
+  stroke-width: 3;
+}
+
+.check,
+.cross {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.check {
+  stroke: var(--color-positive, var(--positive, #2e6b4f));
+}
+
+.correct .check {
+  stroke: var(--color-on-accent, var(--accent-ink, #ffffff));
+}
+
+.wrong .markerDisc {
+  fill: color-mix(in srgb, var(--color-danger, var(--danger, #9a3f49)) 10%, var(--color-surface, var(--sheet, #ffffff)));
+  stroke: var(--color-danger, var(--danger, #9a3f49));
+}
+
+.cross {
+  stroke: var(--color-danger, var(--danger, #9a3f49));
+}
+
+.uncertain .markerDisc {
+  stroke-dasharray: 4 3;
+}
+
+@keyframes targetPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .currentHalo {
+    animation: none;
+  }
+}
+
+:global(:root[data-motion='reduce']) .currentHalo {
+  animation: none;
+}
+
+@media (max-width: 800px) {
+  .fretboard {
+    min-height: 190px;
+  }
+}
+
+@media (max-height: 800px) {
+  .fretboard { min-height: 190px; }
+}

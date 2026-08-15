@@ -1,0 +1,26 @@
+.mark {
+  display: block;
+  color: var(--color-ink, var(--graphite, #172022));
+}
+
+.string,
+.fret {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.fret {
+  opacity: 0.3;
+  stroke-width: 1;
+}
+
+.noteHalo {
+  fill: var(--color-surface, var(--sheet, #ffffff));
+  stroke: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+  stroke-width: 1.5;
+}
+
+.note {
+  fill: var(--color-accent, var(--accent, var(--string-accent, #2f6971)));
+}
